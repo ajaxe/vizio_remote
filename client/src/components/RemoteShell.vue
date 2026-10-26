@@ -10,15 +10,13 @@
       <v-divider class="my-1 border-opacity-25" />
     </div>
 
-    <!-- Main Remote Controls Body -->
-    <div class="flex-grow-1 d-flex flex-column justify-center py-2">
-      <slot name="controls" />
+    <div style="height: 160px;">
+      <slot name="apps" />
     </div>
 
-    <!-- Bottom Streaming Apps Tray -->
-    <div style="height: 160px;">
-      <v-divider class="my-1 border-opacity-25" />
-      <slot name="apps" />
+    <!-- Main Remote Controls Body -->
+    <div class="flex-grow-1 d-flex flex-column justify-start py-4">
+      <slot name="controls" />
     </div>
   </v-card>
 </template>

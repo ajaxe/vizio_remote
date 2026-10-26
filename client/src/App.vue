@@ -104,14 +104,13 @@ function showToast(text, color = 'success') {
 }
 
 onMounted(async () => {
-  await verifyPairingStatus();
-
   // Load streaming apps catalog
   try {
     apps.value = await fetchApps();
   } catch (err) {
     console.warn('Failed to load apps catalog:', err);
   }
+  await verifyPairingStatus();
 });
 
 async function verifyPairingStatus() {

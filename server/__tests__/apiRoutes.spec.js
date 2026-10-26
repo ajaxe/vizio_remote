@@ -19,18 +19,45 @@ describe('Hono API Routes (via app.request)', () => {
     expect(typeof json.paired).toBe('boolean');
   });
 
-  it('GET /api/apps returns the 12 curated streaming applications', async () => {
+  it('GET /api/apps returns the 6 curated streaming applications with icons', async () => {
     const res = await app.request('/api/apps');
     expect(res.status).toBe(200);
 
     const apps = await res.json();
     expect(Array.isArray(apps)).toBe(true);
-    expect(apps.length).toBe(12);
+    expect(apps.length).toBe(6);
+    expect(apps.map((a) => a.id)).toEqual([
+      'netflix',
+      'youtube',
+      'hulu',
+      'hbo_max',
+      'disney_plus',
+      'prime_video'
+    ]);
 
     const netflix = apps.find((a) => a.id === 'netflix');
     expect(netflix).toBeDefined();
     expect(netflix.name).toBe('Netflix');
+    expect(netflix.appId).toBe('1');
+    expect(netflix.nameSpace).toBe(3);
     expect(netflix.color).toBe('#E50914');
+    expect(netflix.icon).toContain('500000018');
+
+    const disney = apps.find((a) => a.id === 'disney_plus');
+    expect(disney).toMatchObject({
+      name: 'Disney+',
+      appId: '75',
+      nameSpace: 2,
+      icon: 'https://image-api-prod.smartcasttv.com/api/brandimage/900000043/app-row-square?from=csapp'
+    });
+
+    const hbo = apps.find((a) => a.id === 'hbo_max');
+    expect(hbo).toMatchObject({
+      name: 'HBO Max',
+      appId: '128',
+      nameSpace: 2,
+      icon: 'https://image-api-prod.smartcasttv.com/api/brandimage/900000299/app-row-square?from=csapp'
+    });
   });
 
   it('POST /api/control returns 400 when required fields are missing', async () => {

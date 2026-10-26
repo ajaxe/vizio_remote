@@ -9,7 +9,7 @@ export const statusRoute = new Hono();
 statusRoute.get("/", async (c) => {
   try {
     const remote = await getCurrentTvRemote();
-    const onStatus = await tryTvStatus(); // Timeout after 5 seconds;
+    const onStatus = await tryTvStatus();
 
     return c.json({
       ip: remote.ip,
@@ -29,7 +29,7 @@ statusRoute.get("/", async (c) => {
 });
 async function tryTvStatus() {
   try {
-  return await withTimeout(isTvOn(), 5000); // Timeout after 5 seconds;
+  return await withTimeout(isTvOn(), 1500); // Timeout after 1.5 seconds;
   } catch (err) {
     serverLogger.error("Failed to get TV status", {
       error: err?.message || String(err),

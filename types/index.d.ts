@@ -23,6 +23,7 @@ export interface VizioApp {
   appId: string;
   nameSpace: number;
   color: string;
+  icon?: string;
 }
 
 export interface StatusResponse {
