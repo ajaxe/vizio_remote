@@ -7,6 +7,7 @@
           <StatusBar
             :ip="activeIp"
             :paired="isPaired"
+            :isTvOn="isTvOn"
             :connecting="powerToggleLoading"
             @open-settings="showSettingsDialog = true"
             @power-toggle="handlePowerToggle"

@@ -13,7 +13,7 @@
           VIZIO
         </div>
         <div class="text-caption text-medium-emphasis text-truncate" style="max-width: 130px;">
-          {{ ip || 'No TV Selected' }}
+          {{ props.ip || 'No TV Selected' }}
         </div>
       </div>
     </div>
@@ -23,16 +23,16 @@
       <!-- Paired State Badge -->
       <v-chip
         size="x-small"
-        :color="paired ? 'success' : 'warning'"
+        :color="props.paired ? 'success' : 'warning'"
         variant="tonal"
         class="mr-2 font-weight-bold"
       >
         <v-icon
           start
-          :icon="paired ? 'mdi-check-circle' : 'mdi-alert-circle'"
+          :icon="props.paired ? 'mdi-check-circle' : 'mdi-alert-circle'"
           size="12"
         />
-        {{ paired ? 'PAIRED' : 'UNPAIRED' }}
+        {{ props.paired ? 'PAIRED' : 'UNPAIRED' }}
       </v-chip>
 
       <!-- Settings Button -->
@@ -49,7 +49,7 @@
       <v-btn
         icon="mdi-power"
         color="error"
-        variant="tonal"
+        :variant="props.isTvOn ? 'tonal' : 'plain'"
         size="small"
         class="tactile-btn"
         @click="$emit('power-toggle')"
@@ -66,7 +66,7 @@
  * @property {boolean} [connecting]
  */
 
-defineProps({
+const props = defineProps({
   ip: {
     type: String,
     default: ''
@@ -76,6 +76,10 @@ defineProps({
     default: false
   },
   connecting: {
+    type: Boolean,
+    default: false
+  },
+  isTvOn: {
     type: Boolean,
     default: false
   }
